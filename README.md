@@ -1,6 +1,6 @@
 # Code and data
 
-***Glucagon-like peptide-1 receptor agonists versus dietary policy for preventing cardiovascular deaths in 19 countries***
+***Glucagon-like peptide-1 receptor agonist treatment versus dietary policy for averting cardiovascular deaths in 19 countries***
 
 ## Model
 
@@ -79,16 +79,16 @@ python -m pytest code/lifetable -q            # unit tests of the life table
 - `code/analysis/rank_tailored_factors.py`  Ranks single-factor dietary benefits per country from `data/results/v3/single_factor/single_v*.csv`; writes `data/params/tailored_top3.csv` (or verifies with `--check`).
 - `code/analysis/run_decomp_v3.sh`  Runs the main, postA and postC life-table variants for the decomposition; writes `data/results/v3/decomp/decomp_summary.csv` and `main_check_programme.csv`.
 - `code/analysis/run_equity_mc.sh`  Reruns the 1000 Monte Carlo draws at 20% coverage keeping deaths averted by age (checking that they reproduce the main Monte Carlo exactly), applies `equity_v3.py` to each draw and summarises with `equity_mc_aggregate.py`; writes `data/results/v3/equity_mc/`.
-- `code/analysis/scen_extra.py`  From the per-draw outputs, the single-factor deaths and shares (Supplementary Table 10, Figure 4e), T2D and CKD in the secondary scenarios (Supplementary Table 22), discounted expenditure (Supplementary Table 19) and the combined effect multiples for T2D and CKD (Supplementary Table 8).
-- `code/analysis/secondary_ui_v3.py`  Earlier version of the secondary summaries, superseded by `scen_extra.py`.
+- `code/analysis/scen_extra.py`  From the per-draw outputs, the single-factor deaths and shares (Supplementary Table 10, Figure 4d), T2D and CKD in the secondary scenarios (Supplementary Table 22), discounted expenditure (Supplementary Table 19) and the combined effect multiples for T2D and CKD (Supplementary Table 8).
+- `code/analysis/secondary_ui_v3.py`  Deterministic summaries of the secondary outcomes, used for checking; reported results come from `scen_extra.py`.
 - `code/analysis/run_single_factor_v3.sh`  Deterministic single-factor runs, used only to choose the factors of the country-tailored packages (`rank_tailored_factors.py`); published single-factor results come from the scenario Monte Carlo.
 - `code/analysis/run_t2d_ckd.sh`  Re-runs the coverage grid and trajectories with T2D and CKD enabled; writes `data/results/v3/mc_t2dckd` and `data/results/v3/mc_traj_t2dckd` outputs.
-- `code/analysis/sa_t2d_ckd.sh`  Deterministic version of the T2D and CKD sensitivity analyses, superseded by the `sec_*` scenarios of the scenario Monte Carlo.
+- `code/analysis/sa_t2d_ckd.sh`  Deterministic runs of the T2D and CKD sensitivity analyses, used for checking; reported results come from the `sec_*` scenarios of the scenario Monte Carlo.
 - `code/analysis/test_select_v3.sh`  External plausibility check with a SELECT-like cohort under several hazard variants; writes `data/results/v3/select_main.csv` and `select_*.csv`.
 
 ### code/outputs/
 
-- `code/outputs/make_single_factor_table.py`  Writes the single-factor shares from the scenario Monte Carlo in the format read by Figure 4e (`data/results/v3/single_factor/table_single_factor_mc.csv`).
+- `code/outputs/make_single_factor_table.py`  Writes the single-factor shares from the scenario Monte Carlo in the format read by Figure 4d (`data/results/v3/single_factor/table_single_factor_mc.csv`).
 - `code/outputs/plot_figure1_starting_points.py`  Figure 1 three-panel starting-point plot (burden, eligibility, dietary factor shares); reads `data/results/supp_table2_joint.csv`, `data/results/factor_burden_by_age.csv`, the Monte Carlo crossover summary and the decomp programme file; writes `data/figures/figure1_starting_points.pdf/png` and `_data.csv`.
 - `code/outputs/plot_figure2_projections.py`  Figure 2 annual and cumulative projections with country small multiples; reads the Monte Carlo trajectories, `summary_deaths`, overlap and scenario CSVs; writes `data/figures/figure2_projections*`.
 - `code/outputs/plot_figure3_threshold.py`  Figure 3 threshold curves, coverage heatmap and crossover panel; reads the Monte Carlo and scenario summaries, overlap and curve quantiles; writes `data/figures/figure3_threshold.pdf/png/_data.csv`.
